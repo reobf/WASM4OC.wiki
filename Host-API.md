@@ -28,3 +28,6 @@ Print a signed 32-bit integer on OpenComputers Screen.
 Print the toString() result of java Object on OpenComputers Screen.
 ### env:i32 ops
 The remaining opcode limit this tick. Read-only, do not set.
+### env:func yield()(void)
+Yield. Stop excuting this tick.<br>
+Calling yield() will give you more ops next tick, to encourage user to schedule it carefully.(not implemented yet)
