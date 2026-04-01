@@ -29,5 +29,5 @@ Print the toString() result of java Object on OpenComputers Screen.
 ### env:i32 ops
 The remaining opcode limit this tick. Read-only, do not set.
 ### env:func yield()(void)
-Yield. Stop excuting this tick.<br>
-Calling yield() will give you more ops next tick, to encourage user to schedule it carefully.(not implemented yet)
+Yield. Stop executing codes this tick.<br>
+Calling yield() will give you more ops next tick, to encourage user to use ops carefully.(not implemented yet)
