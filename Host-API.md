@@ -1,10 +1,10 @@
-### env:func cstring(i32 pointer)(i32 jhandle)
+### env:func cstring(i32 pointer)(__externref_t jhandle)
 Pass a pointer of a c-style string (ends with '/0'), convert it to a Java string handle.
-### env:func string(i32 pointer, i32 size)(i32 jhandle)
+### env:func string(i32 pointer, i32 size)(__externref_t jhandle)
 Pass a pointer of a string and its length, convert it to a Java string handle.
-### env:func wasm_cstring(i32 jhandle, intptr32/i32(*)(i32) mallocp)(i32 pointer)
+### env:func wasm_cstring(__externref_t jhandle, intptr32/i32(*)(i32) mallocp)(i32 pointer)
 Pass a Java string handle and a pointer to a malloc function, returns pointer of wasm c-style string.
-### env:func wasm_string(i32 jhandle, intptr32/i32(*)(i32) mallocp)(i32 pointer, i32 size)
+### env:func wasm_string(__externref_t jhandle, intptr32/i32(*)(i32) mallocp)(i32 pointer, i32 size)
 Same as previous, but in modern style.
 ### env:func malloc(i32 size_in_bytes)(i32 pointer)
 Allocate a memory block of required sized in a special area.<br>
@@ -24,7 +24,7 @@ Free memory allocated by malloc.<br>
 Do not pass pointers allocated by C-malloc if you use C source file, it will not work.
 ### env:func print(i32 value)(void)
 Print a signed 32-bit integer on OpenComputers Screen.
-### env:func printJava(i32 jhandle)(void)
+### env:func printJava(__externref_t jhandle)(void)
 Print the toString() result of java Object on OpenComputers Screen.
 ### env:i32 ops
 The remaining opcode limit this tick. Read-only, do not set.
