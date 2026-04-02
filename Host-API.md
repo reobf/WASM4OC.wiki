@@ -4,8 +4,9 @@ Pass a pointer of a c-style string (ends with '/0'), convert it to a Java string
 Pass a pointer of a string and its length, convert it to a Java string handle.
 ### env:func wasm_cstring(__externref_t jhandle, intptr32/i32(*)(i32) mallocp)(i32 pointer)
 Pass a Java string handle and a pointer to a malloc function, returns pointer of wasm c-style string.
-### env:func wasm_string(__externref_t jhandle, intptr32/i32(*)(i32) mallocp)(i32 pointer, i32 size)
-Same as previous, but in modern style.
+### env:func wasm_string(__externref_t jhandle, intptr32/i32(*)(i32) mallocp)(struct{i32 *rpointer, i32 rlength} *ret)
+Same as previous, but in modern style.<br>
+Keep in mind that 'ret'&'ret.rpointer' should be freed by env:free, or it will cause memory leak.
 ### env:func malloc(i32 size_in_bytes)(i32 pointer)
 Allocate a memory block of required sized in a special area.<br>
 The addresses allocated by this function use bit mask 0x80000000 (highest bit) to tell it from normal ones.<br>
@@ -38,5 +39,5 @@ It goes like:
 ```
 OC_invoke({address,functionName,args0,args1,args3},5)
 ```
-The return value is a struct, rpointer is a pointer to an array of jhandles, 'rlength' being its length. 
+The return value is a struct, rpointer is a pointer to an array of jhandles, 'rlength' being its length. <br>
 Keep in mind that 'ret'&'ret.rpointer' should be freed by env:free, or it will cause memory leak.
