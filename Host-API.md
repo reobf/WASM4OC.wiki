@@ -37,7 +37,12 @@ Call OC function.<br>
 'apointer' is a pointer to an array of jhandles, 'alength' being its length.
 It goes like:
 ```
-OC_invoke({address,functionName,args0,args1,args3},5)
+OC_invoke({address,functionName,args0,args1,args2},5)
 ```
+It's like doing those in Lua:
+```
+component.list[address].functionName(args0,args1,args2)
+```
+
 The return value is a struct, rpointer is a pointer to an array of jhandles, 'rlength' being its length. <br>
 Keep in mind that 'ret'&'ret.rpointer' should be freed by env:free, or it will cause memory leak.
