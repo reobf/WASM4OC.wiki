@@ -31,10 +31,12 @@ The remaining opcode limit this tick. Read-only, do not set.
 ### env:func yield()(void)
 Yield. Stop executing codes this tick.<br>
 Calling yield() will give you more ops next tick, to encourage user to use ops carefully.(not implemented yet)
-### env:OC_invoke(i32 apointer, i32 alength)(i32 pointer, i32 length)
+### env:OC_invoke(i32 apointer, i32 alength)(struct{i32 *rpointer, i32 rlength} *ret)
 Call OC function.<br>
 'apointer' is a pointer to an array of jhandles, 'alength' being its length.
 It goes like:
 ```
 OC_invoke({address,functionName,args0,args1,args3},5)
 ```
+The return value is a struct, rpointer is a pointer to an array of jhandles, 'rlength' being its length. 
+Keep in mind that 'ret'&'ret.rpointer' should be freed by env:free, or it will cause memory leak.
