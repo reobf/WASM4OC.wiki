@@ -62,3 +62,13 @@ double:4<br>
 Java List:5<br>
 Java Map:6<br>
 Unknown:0<br>
+### env:int(int value)(__externref_t jhandle)
+### env:long(long value)(__externref_t jhandle)
+### env:float(float value)(__externref_t jhandle)
+### env:double(double value)(__externref_t jhandle)
+Number to Java Object.
+### env:wasm_int(__externref_t jhandle)(int value)
+### env:wasm_long(__externref_t jhandle)(long value)
+### env:wasm_float(__externref_t jhandle)(float value)
+### env:wasm_double(__externref_t jhandle)(double value)
+Java Object to Number.
