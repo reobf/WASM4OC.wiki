@@ -45,3 +45,10 @@ It's like doing those in Lua:
 returnval=component.list[address].functionName(int_arg,string_arg,double_arg)
 ```
 The return value is another handle of Java List, containing all returned values.
+### env:packN(__externref_t args0, __externref_t args1, ...)(__externref_t list)
+N is an integer.<be>
+N being the number of argumnets it will take, it packs those Java Objects to a Java List.
+### env:get(__externref_t list, int index)(__externref_t returnval)
+Get a Java Object from the list.
+### env:size(__externref_t list)(int size)
+Get the size of the Java List.
