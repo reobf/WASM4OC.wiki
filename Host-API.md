@@ -52,7 +52,7 @@ N being the number of argumnets it will take, it packs those Java Objects to a J
 Get a Java Object from the list.
 ### env:size(__externref_t list)(int size)
 Get the size of the Java List.
-### env:type(__externref_t list)(int size)
+### env:type(__externref_t jhanle)(int size)
 Get the type of the Java Object.<br>
 Return value is a magic number.<br>
 int:1<br>
