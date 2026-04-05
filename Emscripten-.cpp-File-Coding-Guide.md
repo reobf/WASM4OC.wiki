@@ -9,6 +9,11 @@ em++ source.cpp -o output.wasm --bind -O3
 
 
 ### Emscripten val.h support
+You are using c++ now, forge about the c and WASM extref!<br>
+Emscripten `val` gives you a better way to interfact with OC!<br>
+You can still use the host functions mentioned in the previous c guide though.<br>
+But keep in mind that WASM extref is different from `val`, and won't work together.
+
 #include <emscripten/val.h>
 ### val::global("proxy")
 Get a proxy of a OC component, just like the 'component.proxy(address)' in OC Component API.<br>
