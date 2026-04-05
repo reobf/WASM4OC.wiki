@@ -6,16 +6,49 @@ For better performance, use -O3. You mostly want this, this will speed up execut
 ```
 em++ source.cpp -o output.wasm --bind -O3
 ```
+
+
+### Emscripten val.h support
+#include <emscripten/val.h>
+### val::global("proxy")
+Get a proxy of a OC component, just like the 'component.proxy(address)' in OC Component API.<br>
+It a callable object:<br>
+`val transposer =  val::global("proxy")(std::string("b4164cbb-1a4f-4b63-ab87-8403b75cdd89"));`
+<br>Then:<br>
+`val result=transposer.call<val>("getStackInSlot", 1, 1);`
+<br>The result is a `Map`, get return values by index:<br>
+```
+val value0=std::string name=result[0];// 0 means the first value  
+std::string name=value0["name"].as<std::string>();
+```
+You might want to check it before use...
+```
+if(!result[0].isNull()){
+// do stuff....
+}
+```
+
+### val::global("print")
+Print a val on the Opencomputer Screen.
+```
+val::global("print")(std::string("Hello world!"));
+val::global("print")(transposer.call<val>("getStackInSlot", 1, 1));// You can print a Map, too.
+```
+
+
+### Advanced
 You can use host java implementation of malloc to replace the emscripten malloc.
+<br>This will save you opcodes.
 <br>Put those at the start of your .cpp file.
 ```
 #include <cstddef>
 extern "C" {
+// import host functions
 __attribute__((import_module("env"), import_name("malloc")))
 extern void* jmalloc(size_t size);
 __attribute__((import_module("env"), import_name("free")))
 extern void jfree(void* ptr);
-
+// malloc&free cannot be extern, or the em++ compiler will complain
 void* malloc(size_t size) {
 	return jmalloc(size); 
 }
@@ -24,28 +57,7 @@ void free(void* ptr) {
 }
 }
 ```
-Use command:
+Use command to disable emscripten malloc:
 ```
 em++ source.cpp -o output.wasm -sMALLOC=none --bind -O3
 ```
-
-### Emscripten val.h support
-`emscripten::val` is initally used to manipulate js objects in browser.
-In this mod, it's used to directly pack and unpack java arguments and call OC functions.
-
-```
-#include <emscripten/val.h>
-#include <string>
-using namespace emscripten;
-
-int main() {
-	val transposer =  val::global("proxy")(std::string("b4164cbb-1a4f-4b63-ab87-8403b75cdd89"));
-	val result=transposer.call<val>("getStackInSlot", 1, 1);
-	if(!result.isNull()){
-        val::global("print")(result[0]);
-        val::global("print")(result[0]["name"]);
-        }
-	return 0;
-}
-```
-
