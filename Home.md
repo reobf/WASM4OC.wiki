@@ -1,3 +1,22 @@
+### Setup Emscripten 
+```
+git clone https://github.com/emscripten-core/emsdk.git
+cd emsdk
+emsdk install latest
+emsdk activate
+```
+Problem installing? <br>
+Get one from[TODO], this one has installed the deps, just run `emsdk activate`.
+
+
+Then environment varibles are set, you can:
+```
+emcc source.c -o output.wasm
+em++ source.cpp -o output.wasm
+```
+Then upload this file to Opencomputers DiskDrive and rename it to 'init.wasm'.<br>
+Insert a WASM CPU to the Case, it will run the .wasm file from the first DiskDrive that has 'init.wasm' in its root directory.<br>
+WASM CPU does not support OS, it's like baremetal.
 
 [Host API](https://github.com/reobf/WASM4OC/wiki/Host-API)<br>
 [Emscripten C Guide](https://github.com/reobf/WASM4OC/wiki/Emscripten-.c-File-Coding-Guide)<br>
