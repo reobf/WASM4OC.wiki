@@ -1,23 +1,3 @@
-### Setup Emscripten 
-```
-git clone https://github.com/emscripten-core/emsdk.git
-cd emsdk
-./emsdk install latest
-./emsdk activate
-```
-Then environment varibles are set, you can:
-```
-emcc source.c -o output.wasm
-em++ source.cpp -o output.wasm
-```
-Then upload this file to Opencomputers DiskDrive and rename it to 'init.wasm'.<br>
-goto `minecraft/saves/MyWorld/opencomputers/address_of_disk/`<br>
-Unmount the disk and re-mount it to fresh the cache.<br>
-Turn on the Computer with WASM CPU installed, then it will boot from function `main`.<br>
-If you are playing on server, you can use 'wasm-dis' to convert wasm file to readable wat file.<br>
-Use a Lua Computer, `touch init.wat`, `edit init.wat`, paste those chars to it and save it.<br>
-Then use Compiler Card to compile it to a wasm file.
-
 ### Import Host API
 Use `__attribute__((import_module("env"), import_name("function")))`.
 <br>e.g.
