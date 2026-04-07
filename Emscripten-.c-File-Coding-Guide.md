@@ -1,3 +1,8 @@
+### Compile .c file
+```
+emcc source.c -o output.wasm
+```
+
 ### Import Host API
 Use `__attribute__((import_module("env"), import_name("function")))`.
 <br>e.g.
