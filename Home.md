@@ -6,7 +6,7 @@ emsdk install latest
 emsdk activate
 ```
 Problem installing? <br>
-Get one from [BaiduNetdisk](https://pan.baidu.com/s/1Nj6KFtRn9WzioFqjW-kFdQ?pwd=9gq6) [GoogleDrive]()
+Get one from [BaiduNetdisk](https://pan.baidu.com/s/1Nj6KFtRn9WzioFqjW-kFdQ?pwd=9gq6) or [GoogleDrive](https://drive.google.com/file/d/1XuwJdx2S3FxLnn4wZj6vv_-sXXCdJQEv/view?usp=sharing)
 , this one has installed the deps, just run `emsdk activate`.
 
 
