@@ -6,7 +6,8 @@ emsdk install latest
 emsdk activate
 ```
 Problem installing? <br>
-Get one from[TODO], this one has installed the deps, just run `emsdk activate`.
+Get one from [BaiduNetdisk](https://pan.baidu.com/s/1Nj6KFtRn9WzioFqjW-kFdQ?pwd=9gq6) [GoogleDrive]()
+, this one has installed the deps, just run `emsdk activate`.
 
 
 Then environment varibles are set, you can:
