@@ -5,9 +5,9 @@ cd emsdk
 emsdk install latest
 emsdk activate
 ```
-Problem installing? <br>
+Problem installing on Windows? <br>
 Get one from [BaiduNetdisk](https://pan.baidu.com/s/1Nj6KFtRn9WzioFqjW-kFdQ?pwd=9gq6) or [GoogleDrive](https://drive.google.com/file/d/1XuwJdx2S3FxLnn4wZj6vv_-sXXCdJQEv/view?usp=sharing)
-, this one has installed the deps, just run `emsdk activate`.
+, this one contains pre-installed deps, just run `emsdk activate`.
 
 
 Then environment varibles are set, you can:
