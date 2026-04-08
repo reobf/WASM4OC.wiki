@@ -1,5 +1,5 @@
 ### Setup Emscripten SDK
-You should install python3.6 or higher first.<br>
+First, you should install python3 of version 3.6 or higher.<br>
 For Windows users, you can python3 in Microsoft Store.<br>
 For linux users, you are likely to have preinstalled python.<br>
 You do not have to use pip so using system python3 is okay, just proceed.
