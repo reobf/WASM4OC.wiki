@@ -1,4 +1,8 @@
-### Setup Emscripten 
+### Setup Emscripten SDK
+You should install python3.6 or higher first.<br>
+For Windows users, you can python3 in Microsoft Store.<br>
+For linux users, you are likely to have preinstalled python.<br>
+You do not have to use pip so using system python3 is okay, just proceed.
 ```
 git clone https://github.com/emscripten-core/emsdk.git
 cd emsdk
@@ -15,7 +19,7 @@ Then environment varibles are set, you can:
 emcc source.c -o output.wasm
 em++ source.cpp -o output.wasm
 ```
-Then upload this file to Opencomputers DiskDrive and rename it to 'init.wasm'.<br>
+Then upload this file to OpenComputers DiskDrive root dir and rename it to 'init.wasm'.<br>
 Insert a WASM CPU to the Case, it will run the .wasm file from the first DiskDrive that has 'init.wasm' in its root directory.<br>
 WASM CPU does not support OS, it's like baremetal.
 
