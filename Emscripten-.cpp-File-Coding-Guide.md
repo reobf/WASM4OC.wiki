@@ -41,7 +41,7 @@ val::global("print")(transposer.call<val>("getStackInSlot", 1, 1));// You can pr
 ```
 
 
-### Advanced
+### Optimization
 You can use host java implementation of malloc to replace the emscripten malloc.
 <br>This will save you opcodes.
 <br>Put those at the start of your .cpp file.
@@ -65,4 +65,15 @@ void free(void* ptr) {
 Use command to disable emscripten malloc:
 ```
 em++ source.cpp -o output.wasm -sMALLOC=none --bind -O3
+```
+or you can use `--host-malloc` or `-hm` instead<br>
+This argument will append those code to the front of your code and enable `-sMALLOC=none`
+
+Use Link-Time Optimization
+```
+em++ source.cpp -o output.wasm -flto
+```
+Use bulk memory Optimization (important! especially you use lots of string operations)
+```
+em++ source.cpp -o output.wasm -mbulk-memory
 ```
