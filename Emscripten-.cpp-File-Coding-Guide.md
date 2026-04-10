@@ -77,3 +77,7 @@ Use bulk memory Optimization (important! especially you use lots of string opera
 ```
 em++ source.cpp -o output.wasm -mbulk-memory
 ```
+Disable assertions and checks
+```
+em++ source.cpp -o output.wasm -sASSERTIONS=0 -sSTACK_OVERFLOW_CHECK=0
+```
