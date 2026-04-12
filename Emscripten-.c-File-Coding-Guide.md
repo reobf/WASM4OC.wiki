@@ -1,3 +1,7 @@
+# Deprecated! Use c++ instead
+# Deprecated! Use c++ instead
+# Deprecated! Use c++ instead
+
 ### Compile .c file
 ```
 emcc source.c -o output.wasm
