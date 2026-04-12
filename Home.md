@@ -1,4 +1,6 @@
 ### Setup Emscripten SDK
+**If you use Windows, just download the mod with '-win' suffix, it contains prepacked Emscripten SDK for Windows.**
+
 First, you should install python3 of version 3.6 or higher.<br>
 For Windows users, you can python3 in Microsoft Store.<br>
 For linux users, you are likely to have preinstalled python.<br>
