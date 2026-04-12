@@ -1,4 +1,5 @@
 ### Compile .cpp file
+If you use Emscripten val.h, remember to use '--bind'.
 ```
 em++ source.cpp -o output.wasm --bind
 ```
@@ -41,6 +42,39 @@ val::global("print")(transposer.call<val>("getStackInSlot", 1, 1));// You can pr
 ```
 
 
+
+### Exception Handling
+To use exception handling, add `-fwasm-exceptions` and `-sWASM_LEGACY_EXCEPTIONS=0` to force use modern exception handler.<br>
+Legacy exception handler is not supported by chicory.
+```
+em++ source.cpp -o output.wasm -fwasm-exceptions -sWASM_LEGACY_EXCEPTIONS=0
+```
+Add those to the front of your code:
+```
+__attribute__((import_module("env"), import_name("free")))
+extern void* jfree(size_t size);
+
+__attribute__((export_name("throw")))
+void throw_exception(const char* msg) {
+    std::string s(msg);
+    jfree((void*)msg);//remember to free it
+    throw s;
+}
+```
+Then you can catch exceptions.
+```
+proxy = val::global("proxy");
+transposer =  proxy(std::string("1cd798bb-7b1f-4af4-a773-ad6aee2614ea"));
+try{
+    transposer.call<val>("getStackInSlot", 1, -1);
+}catch(std::string& e){
+// handle the error
+}
+```
+If you did not export a function called 'throw', the CPU will shutdown if an error occurs.
+
+
+
 ### Optimization
 You can use host java implementation of malloc to replace the emscripten malloc.
 <br>This will save you opcodes.
@@ -64,7 +98,7 @@ void free(void* ptr) {
 ```
 Use command to disable emscripten malloc:
 ```
-em++ source.cpp -o output.wasm -sMALLOC=none --bind -O3
+em++ source.cpp -o output.wasm -sMALLOC=none
 ```
 or you can use `--host-malloc` or `-hm` instead<br>
 This argument will append those code to the front of your code and enable `-sMALLOC=none`
