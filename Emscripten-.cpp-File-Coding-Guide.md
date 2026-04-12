@@ -119,3 +119,10 @@ Disable assertions and checks
 ```
 em++ source.cpp -o output.wasm -sASSERTIONS=0 -sSTACK_OVERFLOW_CHECK=0
 ```
+Use recommanded arguments `--recommanded` or short for `-R`
+```
+em++ source.cpp -o output.wasm --recommanded
+em++ source.cpp -o output.wasm -R
+```
+`-R` is equivalent to
+`--bind -O3 -sASSERTIONS=0 -sSTACK_OVERFLOW_CHECK=0 -mbulk-memory -flto`
