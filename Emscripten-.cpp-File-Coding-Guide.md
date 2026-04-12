@@ -57,7 +57,7 @@ extern void* jfree(size_t size);
 __attribute__((export_name("throw")))
 void throw_exception(const char* msg) {
     std::string s(msg);
-    jfree((void*)msg); //remember to free it
+    jfree((void*)msg); // remember to free it with host 'free'(not the emscripten one)
     throw s;// please throw here, do not return normally
 }
 ```
