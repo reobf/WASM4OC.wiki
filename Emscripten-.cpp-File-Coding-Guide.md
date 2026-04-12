@@ -57,8 +57,8 @@ extern void* jfree(size_t size);
 __attribute__((export_name("throw")))
 void throw_exception(const char* msg) {
     std::string s(msg);
-    jfree((void*)msg);//remember to free it
-    throw s;
+    jfree((void*)msg); //remember to free it
+    throw s;// please throw here, do not return normally
 }
 ```
 Then you can catch exceptions.
@@ -71,7 +71,8 @@ try{
 // handle the error
 }
 ```
-If you did not export a function called 'throw', the CPU will shutdown if an error occurs.
+If you did not export a function called 'throw', the CPU will shutdown if an error occurs.<br>
+If you did not throw in 'throw', the CPU will also crash.
 
 
 
