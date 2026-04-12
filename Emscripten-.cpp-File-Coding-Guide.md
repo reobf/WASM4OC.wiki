@@ -3,7 +3,7 @@ If you use Emscripten val.h, remember to use '--bind'.
 ```
 em++ source.cpp -o output.wasm --bind
 ```
-For better performance, use -O3. You mostly want this, this will speed up execution speed by at least 1000%.
+For better performance, use -O3. You mostly want this, this will speed up execution speed by at least 1000% by disabling runtime checkes.
 ```
 em++ source.cpp -o output.wasm --bind -O3
 ```
