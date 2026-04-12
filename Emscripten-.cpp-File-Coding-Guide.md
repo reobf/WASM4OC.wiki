@@ -104,7 +104,8 @@ Use command to disable emscripten malloc:
 em++ source.cpp -o output.wasm -sMALLOC=none
 ```
 or you can use `--host-malloc` or `-hm` instead<br>
-This argument will append those code to the front of your code and enable `-sMALLOC=none`
+This argument will append those code to the front of your code and enable `-sMALLOC=none`<br>
+Note:this is not a standard em++ argument!<br>
 
 Use Link-Time Optimization
 ```
