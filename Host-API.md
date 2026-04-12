@@ -1,3 +1,7 @@
+# Deprecated! Use c++ instead
+# Deprecated! Use c++ instead
+# Deprecated! Use c++ instead
+
 ### env:func cstring(char *pointer)(__externref_t jhandle)
 Pass a pointer of a c-style string (ends with '/0'), convert it to a Java string handle.
 ### env:func string(char *pointer, int size)(__externref_t jhandle)
