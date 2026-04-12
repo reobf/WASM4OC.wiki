@@ -49,7 +49,8 @@ Legacy exception handler is not supported by chicory.
 ```
 em++ source.cpp -o output.wasm -fwasm-exceptions -sWASM_LEGACY_EXCEPTIONS=0
 ```
-Add those to the front of your code:
+Add those to the front of your code:<br>
+Chicory cannot throw a WASM/C++ exception, so you have to export a callback funcion named 'throw'.
 ```
 __attribute__((import_module("env"), import_name("free")))
 extern void* jfree(size_t size);
@@ -57,7 +58,7 @@ extern void* jfree(size_t size);
 __attribute__((export_name("throw")))
 void throw_exception(const char* msg) {
     std::string s(msg);
-    jfree((void*)msg); // remember to free it with host 'free'(not the emscripten one)
+    jfree((void*)msg); // remember to free the c-string with host 'free'(not the emscripten one)
     throw s;// please throw here, do not return normally
 }
 ```
