@@ -158,7 +158,7 @@ em++ source.cpp -o output.wasm --recommanded
 em++ source.cpp -o output.wasm -R
 ```
 `-R` is equivalent to
-`--bind -O3 -sASSERTIONS=0 -sSTACK_OVERFLOW_CHECK=0 -mbulk-memory -flto`<br>
+`-O3 -sASSERTIONS=0 -sSTACK_OVERFLOW_CHECK=0 -mbulk-memory -flto`<br>
 Note:this is not a standard em++ argument!<br>
 
 ### Debugging
