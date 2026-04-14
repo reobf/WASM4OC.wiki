@@ -158,8 +158,10 @@ em++ source.cpp -o output.wasm --recommanded
 em++ source.cpp -o output.wasm -R
 ```
 `-R` is equivalent to
-`--bind -O3 -sASSERTIONS=0 -sSTACK_OVERFLOW_CHECK=0 -mbulk-memory -flto`
+`--bind -O3 -sASSERTIONS=0 -sSTACK_OVERFLOW_CHECK=0 -mbulk-memory -flto`<br>
+Note:this is not a standard em++ argument!<br>
 
+### Debugging
 Note: use `-gsource-map` to generate the sourcemap file.<br>
 When program crashes, cpu will search for 'init.wasm.map' to generate debug stacktrace info.<br>
 Using `-O3` will make stacktrace unreadable, try lower the optimization level if you want to debug.
