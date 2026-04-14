@@ -111,6 +111,7 @@ If you did not throw in 'throw', the CPU will also crash.
 ### Optimization
 You can use host java implementation of malloc to replace the emscripten malloc.
 <br>This will save you opcodes.
+<br>The host java implementation malloc will return address with the second highest bit(0b0100_0000_0000_0000_0000_0000_0000_0000) set to 1
 <br>Put those at the start of your .cpp file.
 ```
 #include <cstddef>
