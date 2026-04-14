@@ -34,6 +34,16 @@ if(!result[0].isNull()){
 // do stuff....
 }
 ```
+### val::global("component")
+```
+val allTransformersAddress=val::global("component").call<val>("ofType",std::string("transposer"));
+//val allTransformersAddress=val::global("component").call<val>("list");//get ALL components, without filter
+if(!allTransformersAddress[0].isNull()){
+std:string address = allTransformersAddress[0].as<std::string>();
+}
+```
+
+
 
 ### val::global("print")
 Print a val on the Opencomputer Screen.
@@ -53,13 +63,9 @@ em++ source.cpp -o output.wasm -fwasm-exceptions -sWASM_LEGACY_EXCEPTIONS=0
 Add those to the front of your code:<br>
 Chicory cannot throw a WASM/C++ exception, so you have to export a callback funcion named 'throw'.
 ```
-__attribute__((import_module("env"), import_name("free")))
-extern void* jfree(size_t size);
-
 __attribute__((export_name("throw")))
 void throw_exception(const char* msg) {
-    std::string s(msg);
-    jfree((void*)msg); // remember to free the c-string with host 'free'(not the emscripten one)
+    std::string s(msg);// msg will be freed, so make a copy!
     throw s;// please throw here, do not return normally
 }
 ```
