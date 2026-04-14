@@ -89,11 +89,11 @@ Chicory cannot throw a WASM/C++ exception, so you have to export a callback func
 ```
 __attribute__((export_name("throw")))
 void throw_exception(const char* msg) {
-    std::string s(msg);// msg will be freed, so make a copy!
+    std::string s(msg);// 'msg' will be freed outside this scope, so copy it!
     throw s;// please throw here, do not return normally
 }
 ```
-Then you can catch exceptions.
+Then you can catch exceptions:
 ```
 proxy = val::global("proxy");
 transposer =  proxy(std::string("1cd798bb-7b1f-4af4-a773-ad6aee2614ea"));
