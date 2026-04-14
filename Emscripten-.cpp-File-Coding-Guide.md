@@ -43,7 +43,31 @@ std:string address = allTransformersAddress[0].as<std::string>();
 }
 ```
 
-
+### Map
+Return values of calls to proxy object is a Map.<br>
+Use indexer to get its values.<br>
+```
+val value=map[0];
+```
+Cast from val to cpp types
+```
+val value=map[0];
+int mightbeInt=value.as<int>();
+std::string mightbeString=value.as<[int](std::string)>();
+```
+Special property 'length' indicates its length.
+```
+int len=map["length"];
+```
+Uset 'set' to set, if needed
+```
+map.set(0,123);
+//map[0]=123;// this won't work
+```
+Create a new Map
+```
+val obj = emscripten::val::object();
+```
 
 ### val::global("print")
 Print a val on the Opencomputer Screen.
