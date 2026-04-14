@@ -112,7 +112,9 @@ If you did not throw in 'throw', the CPU will also crash.
 You can use host java implementation of malloc to replace the emscripten malloc.
 <br>This will save you opcodes.
 <br>The host java implementation malloc will return address with the second highest bit(0b0100_0000_0000_0000_0000_0000_0000_0000) set to 1
-<br>Put those at the start of your .cpp file.
+<br>
+
+<br>To replace the system malloc, put those at the start of your .cpp file.
 ```
 #include <cstddef>
 extern "C" {
@@ -130,7 +132,7 @@ void free(void* ptr) {
 }
 }
 ```
-Use command to disable emscripten malloc:
+Then use command to disable emscripten malloc:
 ```
 em++ source.cpp -o output.wasm -sMALLOC=none
 ```
